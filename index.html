@@ -1,36 +1,554 @@
 
-<section id="legends">
-    <h2>THE 67 LEGENDS</h2>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOTA 2 — 67 LEGENDS</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0c0d10;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #17181d;
+    padding: 22px;
+    border-bottom: 2px solid #a52b2b;
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    color: #d6a64b;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: #d6a64b;
+}
+
+.hero {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    background:
+    linear-gradient(#000b, #000b),
+    url("https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1600")
+    center/cover;
+}
+
+.hero h1 {
+    font-size: 75px;
+    color: #d6a64b;
+    text-shadow: 0 0 25px #a52b2b;
+}
+
+.hero p {
+    font-size: 20px;
+    margin: 20px;
+    color: #ddd;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: #a52b2b;
+    color: white;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #d63b3b;
+}
+
+section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 75px 20px;
+}
+
+h2 {
+    text-align: center;
+    color: #d6a64b;
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.description {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: #1c1e24;
+    border: 1px solid #393a40;
+    overflow: hidden;
+    transition: 0.3s;
+    border-radius: 6px;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #d6a64b;
+    box-shadow: 0 10px 30px #0009;
+}
+
+.card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card h3 {
+    color: #d6a64b;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #bbb;
+    line-height: 1.6;
+}
+
+.about {
+    background: #17181d;
+}
+
+.roles {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.role {
+    background: #22242a;
+    padding: 25px 10px;
+    text-align: center;
+    border: 1px solid #444;
+}
+
+.role h3 {
+    color: #d6a64b;
+    margin-bottom: 10px;
+}
+
+.role p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* 67 LEGENDS */
+
+#legends {
+    background:
+    radial-gradient(ellipse at center, #351010 0%, #101114 70%);
+    max-width: none;
+    padding: 90px 20px;
+}
+
+.legend-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.legend-title {
+    font-size: 55px;
+    color: #ff3535;
+    text-shadow: 0 0 25px red;
+    letter-spacing: 5px;
+}
+
+.legend-subtitle {
+    text-align: center;
+    color: #d6a64b;
+    font-size: 18px;
+    margin-bottom: 45px;
+}
+
+.legend-card {
+    background: #17181d;
+    border: 1px solid #792626;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+.legend-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 0 30px #a52b2b;
+}
+
+.legend-card img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+}
+
+.legend-info {
+    padding: 25px;
+    text-align: center;
+}
+
+.legend-info h3 {
+    color: #ff4545;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.legend-info p {
+    color: #bbb;
+    line-height: 1.5;
+}
+
+.number-card {
+    height: 330px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+    radial-gradient(circle, #9e1717, #350808 65%, #101114);
+    overflow: hidden;
+}
+
+.number-card span {
+    font-size: 130px;
+    font-weight: 900;
+    color: #ff3030;
+    text-shadow:
+    0 0 15px red,
+    0 0 40px red,
+    0 0 80px #ff0000;
+    animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.12);
+    }
+}
+
+#choose {
+    text-align: center;
+}
+
+select {
+    padding: 14px;
+    background: #22242a;
+    color: white;
+    border: 1px solid #555;
+    width: 300px;
+    max-width: 100%;
+    margin-bottom: 20px;
+}
+
+.result {
+    max-width: 450px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #202126;
+    border-left: 4px solid #a52b2b;
+}
+
+footer {
+    background: #08090b;
+    text-align: center;
+    padding: 30px;
+    color: #888;
+    border-top: 1px solid #333;
+}
+
+@media(max-width: 750px) {
+    nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .roles {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .legend-title {
+        font-size: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <div class="logo">DOTA 2</div>
+
+    <div>
+        <a href="#about">Об игре</a>
+        <a href="#roles">Роли</a>
+        <a href="#heroes">Герои</a>
+        <a href="#legends">67 LEGENDS</a>
+    </div>
+</nav>
+</header>
+
+<div class="hero">
+    <div>
+        <h1>DOTA 2</h1>
+        <p>Мир легендарных сражений начинается здесь.</p>
+        <a href="#about" class="btn">Начать путешествие</a>
+    </div>
+</div>
+
+<section id="about">
+    <h2>Что такое Dota 2?</h2>
 
     <p class="description">
-        Самое легендарное трио всех времён!
+        Dota 2 — командная многопользовательская игра,
+        в которой две команды сражаются за уничтожение базы противника.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800" alt="Команда">
+            <div class="card-content">
+                <h3>Командная игра</h3>
+                <p>Пять игроков объединяются, чтобы победить противников.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800" alt="Компьютер">
+            <div class="card-content">
+                <h3>Стратегия</h3>
+                <p>Тактика, предметы и правильные решения определяют победителя.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800" alt="Фэнтези">
+            <div class="card-content">
+                <h3>Мир героев</h3>
+                <p>Каждый персонаж обладает собственными способностями.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="about" id="roles">
+<section>
+    <h2>Игровые роли</h2>
+
+    <div class="roles">
+        <div class="role">
+            <h3>Carry</h3>
+            <p>Становится сильнее к концу игры.</p>
+        </div>
+
+        <div class="role">
+            <h3>Mid</h3>
+            <p>Играет на центральной линии.</p>
+        </div>
+
+        <div class="role">
+            <h3>Offlane</h3>
+            <p>Создаёт давление на противника.</p>
+        </div>
+
+        <div class="role">
+            <h3>Support</h3>
+            <p>Помогает команде.</p>
+        </div>
+
+        <div class="role">
+            <h3>Hard Support</h3>
+            <p>Защищает союзников.</p>
+        </div>
+    </div>
+</section>
+</div>
+
+<section id="heroes">
+    <h2>Популярные герои</h2>
+
+    <p class="description">
+        Знакомься с легендарными персонажами Dota 2.
     </p>
 
     <div class="cards">
 
         <div class="card">
-            <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/broodmother.png" alt="Broodmother">
+            <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/invoker.png" alt="Invoker">
             <div class="card-content">
-                <h3>BROODMOTHER</h3>
-                <p>67 пауков. 0 шансов на победу врага.</p>
+                <h3>Invoker</h3>
+                <p>Могущественный маг, владеющий множеством заклинаний.</p>
             </div>
         </div>
 
         <div class="card">
-            <div class="meme67">67</div>
+            <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pudge.png" alt="Pudge">
             <div class="card-content">
-                <h3>67</h3>
-                <p>Легендарное число. Абсолютная мощь.</p>
+                <h3>Pudge</h3>
+                <p>Мясник, который притягивает врагов своим крюком.</p>
             </div>
         </div>
 
         <div class="card">
-            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/5/5c/Pocoyo.png/300px-Pocoyo.png" alt="Pocoyo">
+            <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png" alt="Juggernaut">
             <div class="card-content">
-                <h3>POCOYO</h3>
-                <p>Финальный босс Dota 2. Даже Roshan боится.</p>
+                <h3>Juggernaut</h3>
+                <p>Мастер меча с мощными атаками и Omnislash.</p>
             </div>
         </div>
 
     </div>
 </section>
+
+<section id="legends">
+<div class="legend-container">
+
+    <h2 class="legend-title">67 LEGENDS</h2>
+
+    <p class="legend-subtitle">
+        THE MOST POWERFUL TRIO IN THE UNIVERSE
+    </p>
+
+    <div class="cards">
+
+        <div class="legend-card">
+            <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/broodmother.png" alt="Broodmother">
+
+            <div class="legend-info">
+                <h3>BROODMOTHER</h3>
+                <p>Королева пауков. 67 пауков. Никаких шансов.</p>
+            </div>
+        </div>
+
+        <div class="legend-card">
+
+            <div class="number-card">
+                <span>67</span>
+            </div>
+
+            <div class="legend-info">
+                <h3>THE 67</h3>
+                <p>Абсолютная сила. Легендарное число. 67 навсегда.</p>
+            </div>
+        </div>
+
+        <div class="legend-card">
+            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/5/5c/Pocoyo.png/300px-Pocoyo.png" alt="Pocoyo">
+
+            <div class="legend-info">
+                <h3>POCOYO</h3>
+                <p>Финальный босс. Даже Roshan боится его появления.</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<section id="choose">
+    <h2>Выбери своего героя</h2>
+
+    <p class="description">
+        Выбери свой стиль игры и получи рекомендацию.
+    </p>
+
+    <select id="style">
+        <option value="Invoker">Люблю магию</option>
+        <option value="Pudge">Люблю ловить врагов</option>
+        <option value="Juggernaut">Люблю ближний бой</option>
+    </select>
+
+    <br>
+
+    <button class="btn" onclick="recommend()">
+        Подобрать героя
+    </button>
+
+    <div class="result" id="result">
+        Здесь появится твой герой.
+    </div>
+</section>
+
+<footer>
+    DOTA 2 FAN SITE | 67 LEGENDS | Учебный проект
+</footer>
+
+<script>
+function recommend() {
+    let hero = document.getElementById("style").value;
+
+    let descriptions = {
+        Invoker: "Invoker — могущественный маг с множеством заклинаний.",
+        Pudge: "Pudge — мастер крюка и контроля противников.",
+        Juggernaut: "Juggernaut — сильный боец ближнего боя."
+    };
+
+    document.getElementById("result").textContent =
+        descriptions[hero];
+}
+</script>
+
+</body>
+</html>
